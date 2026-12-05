@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use SenID's software or microscopy data, please cite the original team report."
+type: software
+title: SenID
+authors:
+  - given-names: Nikolai
+    family-names: Tennant
+    orcid: 'https://orcid.org/0009-0006-0563-2105'
+repository-code: 'https://github.com/nikolaitennant/SenID'
+url: 'https://nikolaitennant.com/research/#senid'
+preferred-citation:
+  type: report
+  title: 'SenID - Cell Senescence Classification'
+  authors:
+    - given-names: Anthony
+      family-names: Agudelo
+      orcid: 'https://orcid.org/0000-0002-3091-1273'
+    - given-names: Matt
+      family-names: Murakami
+    - given-names: Nikolai
+      family-names: Tennant
+      orcid: 'https://orcid.org/0009-0006-0563-2105'
+  year: 2023
+  institution:
+    name: Brown University
+  notes: 'Unpublished MSc project report.'
+  url: 'https://nikolaitennant.com/reports/senid/'
