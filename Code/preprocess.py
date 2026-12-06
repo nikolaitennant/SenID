@@ -5,11 +5,9 @@
 #
 #################
 
-from cellpose import models
 from skimage.io import imread, imsave
 import numpy as np
 import os
-import pandas as pd
 import math
 from sklearn.model_selection import train_test_split
 import random
@@ -46,6 +44,8 @@ def split_images(group1_directory, group2_directory, out1_dir, out2_dir):
     Returns: 
         None
     """
+    from cellpose import models
+
     # Get the file names for each group
     group1_files = [f for f in os.listdir(group1_directory) if os.path.isfile(os.path.join(group1_directory, f))]
     group2_files = [f for f in os.listdir(group2_directory) if os.path.isfile(os.path.join(group2_directory, f))]
@@ -105,6 +105,14 @@ def split_images(group1_directory, group2_directory, out1_dir, out2_dir):
             print(f"Saved cropped nucleus image for file {file}: {output_filename}")
 
 
+def image_filenames(directory):
+    """Return a stable ordering for both balancing and splitting the image set."""
+    extensions = ('.tiff', '.tif', '.jpeg', '.jpg', '.png')
+    with os.scandir(directory) as entries:
+        return sorted(entry.name for entry in entries
+                      if entry.name.lower().endswith(extensions) and entry.is_file())
+
+
 def collect_images(group1_dir, group2_dir, train_ratio=0.8, random_state=42, train_samples_species=None, test_samples_species=None):
     """
     Collects images from the provided directories, splits them into training, validation, and test sets, and generates corresponding labels.
@@ -125,14 +133,15 @@ def collect_images(group1_dir, group2_dir, train_ratio=0.8, random_state=42, tra
             test_labels (numpy.ndarray): An array of test labels for CNN usage.
     """
     # List filenames for both groups
-    onlyfiles_group1 = [f for f in os.listdir(group1_dir) if os.path.isfile(os.path.join(group1_dir, f)) and f.lower().endswith(('.tiff', '.tif', '.jpeg', '.jpg', '.png'))]
-    onlyfiles_group2 = [f for f in os.listdir(group2_dir) if os.path.isfile(os.path.join(group2_dir, f)) and f.lower().endswith(('.tiff', '.tif', '.jpeg', '.jpg', '.png'))]
+    onlyfiles_group1 = image_filenames(group1_dir)
+    onlyfiles_group2 = image_filenames(group2_dir)
 
     # If train_samples_species and test_samples_species are specified, limit the number of samples for both groups
     if train_samples_species is not None and test_samples_species is not None:
-        random.seed(random_state) # Set seed for reproducibility
-        onlyfiles_group1 = random.sample(onlyfiles_group1, train_samples_species + test_samples_species)
-        onlyfiles_group2 = random.sample(onlyfiles_group2, train_samples_species + test_samples_species)
+        rng = random.Random(random_state)
+        sample_count = train_samples_species + test_samples_species
+        onlyfiles_group1 = rng.sample(onlyfiles_group1, sample_count)
+        onlyfiles_group2 = rng.sample(onlyfiles_group2, sample_count)
 
     # Create empty arrays for images and labels
     result_arr_group1, labels_group1 = [], []
