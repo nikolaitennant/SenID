@@ -3,6 +3,7 @@ import tensorflow as tf
 from utils import generate_subfolder_name
 import numpy as np
 from CNN_Model import load_and_process_images, CNN_build_model, CNN_train_model
+from preprocess import image_filenames
 from visuals import visualize 
 import numpy as np
 import pickle
@@ -106,8 +107,7 @@ def get_selected_samples(directories, config):
             test_samples (int): The number of samples to use for testing.
     """
     # Count the number of image files in each directory and store in a list
-    num_samples = [len([f for f in os.listdir(directory) if os.path.isfile(os.path.join(directory, f)) 
-                        and f.lower().endswith(('.tiff', '.tif', '.jpeg', '.jpg', '.png'))]) for directory in directories]
+    num_samples = [len(image_filenames(directory)) for directory in directories]
     
     # Find the minimum number of samples in the directories
     min_samples = min(num_samples)

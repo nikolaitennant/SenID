@@ -23,6 +23,8 @@ cd Code
 python main.py
 ~~~
 
+The sampler sorts image filenames before applying the seed in `Code/main.py`. Copies of the same data therefore select the same nuclei even if the filesystem lists them in a different order. The original report predates this change and its exact image assignments were not recorded here.
+
 ## Contributors and citation
 
 Anthony Agudelo cultured and imaged the cells. Nikolai Tennant developed and evaluated the image classifiers. Anthony Agudelo, Matt Murakami and Nikolai Tennant co-authored the 2023 Brown project report. The original report is unpublished. [Citation metadata](CITATION.cff)
